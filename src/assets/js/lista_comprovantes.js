@@ -2,6 +2,7 @@ const root = document.documentElement;
 const navbarRoot = document.querySelector("#navbar-root");
 let toggle = document.querySelector(".theme-toggle");
 const filterInput = document.querySelector(".filter-date-range");
+const filterType = document.querySelector(".filter-type-select");
 const filterClear = document.querySelector(".filter-clear");
 const itemCards = Array.from(document.querySelectorAll(".item-card"));
 const deleteButtons = Array.from(document.querySelectorAll(".delete-item"));
@@ -50,11 +51,14 @@ const bindThemeToggle = () => {
 
 const applyFilter = () => {
   const dateQuery = filterInput ? filterInput.value.trim() : "";
+  const typeQuery = filterType ? filterType.value.trim() : "";
 
   itemCards.forEach((card) => {
     const date = card.dataset.date || "";
+    const type = card.dataset.type || "";
 
     let passDate = true;
+    let passType = true;
 
     if (dateQuery) {
       const [startStr, endStr] = dateQuery.split(" até ").map((part) => part.trim());
@@ -76,7 +80,11 @@ const applyFilter = () => {
       }
     }
 
-    card.style.display = passDate ? "" : "none";
+    if (typeQuery) {
+      passType = type === typeQuery;
+    }
+
+    card.style.display = passDate && passType ? "" : "none";
   });
 };
 
@@ -85,6 +93,7 @@ if (filterInput) {
     window.flatpickr(filterInput, {
       mode: "range",
       dateFormat: "d/m/Y",
+      maxDate: "today",
       locale: {
         rangeSeparator: " até ",
       },
@@ -94,9 +103,14 @@ if (filterInput) {
   filterInput.addEventListener("input", applyFilter);
 }
 
+if (filterType) {
+  filterType.addEventListener("change", applyFilter);
+}
+
 if (filterClear) {
   filterClear.addEventListener("click", () => {
     if (filterInput) filterInput.value = "";
+    if (filterType) filterType.value = "";
     applyFilter();
   });
 }
