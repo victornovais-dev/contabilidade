@@ -285,18 +285,20 @@ html[data-theme="dark"] .theme-icon {
   font-size: 0.95rem;
 }
 
-.field-amount {
-  max-width: 220px;
-  gap: 15px;
+.field-file {
+  gap: 10px;
   align-content: start;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 0px;
+  align-items: start;
+  justify-items: start;
+  align-self: flex-start;
 }
 
-.field-date {
-  max-width: 220px;
-  gap: 8px;
+.field-amount,
+.field-date,
+.field-type {
+  max-width: 240px;
+  gap: 10px;
+  align-content: start;
   margin-left: auto;
   margin-right: auto;
 }
@@ -309,28 +311,129 @@ html[data-theme="dark"] .theme-icon {
 .field input {
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid var(--stroke);
+  border: 1px solid rgba(27, 27, 31, 0.16);
   font-size: 1rem;
   font-family: inherit;
-  background: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.85);
   transition: border-color 150ms ease, box-shadow 150ms ease;
+  height: 50px;
+  box-shadow: 0 10px 18px rgba(27, 27, 31, 0.08);
 }
 
-.field-amount input {
+.date-input {
+  color-scheme: light;
+}
+
+.date-input {
+  padding-right: 46px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236f6f7a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 16px) 50%;
+  background-size: 18px 18px;
+}
+
+.date-input::placeholder {
+  color: #1b1b1f;
+}
+
+html[data-theme="dark"] .date-input {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .date-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f5f4f2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M8 3v4M16 3v4'/%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] .date-input::placeholder {
+  color: #f5f4f2;
+}
+
+html[data-theme="dark"] .date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.8;
+}
+
+html[data-theme="light"] .date-input::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.8;
+}
+
+.field select {
+  padding: 14px 52px 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(27, 27, 31, 0.16);
+  font-size: 1rem;
+  font-family: inherit;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236f6f7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 52px), rgba(27, 27, 31, 0.08) calc(100% - 52px), rgba(27, 27, 31, 0.08) calc(100% - 51px), transparent calc(100% - 51px)) no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 244, 239, 0.88)) no-repeat;
+  background-position:
+    calc(100% - 18px) 50%,
+    0 0,
+    0 0;
+  background-size:
+    18px 18px,
+    100% 100%,
+    100% 100%;
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-shadow: 0 10px 18px rgba(27, 27, 31, 0.08);
   height: 50px;
-  padding: 6px 12px;
-  margin: 0;
 }
 
 html[data-theme="dark"] .field input {
-  background: rgba(20, 20, 24, 0.9);
+  background-color: rgba(20, 20, 24, 0.9);
   color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.32);
+}
+
+.field select:focus {
+  outline: none;
+  border-color: rgba(216, 75, 52, 0.7);
+  box-shadow: 0 0 0 3px rgba(216, 75, 52, 0.16),
+    0 10px 18px rgba(27, 27, 31, 0.08);
+}
+
+html[data-theme="dark"] .field select {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23b5b5c2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 52px), rgba(15, 17, 21, 0.98) calc(100% - 52px), rgba(15, 17, 21, 0.98) 100%) no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 52px), rgba(255, 255, 255, 0.16) calc(100% - 52px), rgba(255, 255, 255, 0.16) calc(100% - 51px), transparent calc(100% - 51px)) no-repeat,
+    linear-gradient(180deg, rgba(24, 24, 28, 0.96), rgba(18, 18, 22, 0.9)) no-repeat;
+  background-position:
+    calc(100% - 18px) 50%,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    18px 18px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .field select option {
+  background-color: #121316;
+  color: #f5f4f2;
+}
+
+.field select:hover {
+  border-color: rgba(216, 75, 52, 0.45);
+  box-shadow: 0 12px 22px rgba(27, 27, 31, 0.12);
 }
 
 .field input:focus {
   outline: none;
   border-color: rgba(216, 75, 52, 0.7);
-  box-shadow: 0 0 0 3px rgba(216, 75, 52, 0.16);
+  box-shadow: 0 0 0 3px rgba(216, 75, 52, 0.16),
+    0 10px 18px rgba(27, 27, 31, 0.08);
 }
 
 .row {
@@ -430,7 +533,12 @@ html[data-theme="dark"] .field input {
   margin-top: 0;
   padding: 10px 14px;
   font-size: 0.92rem;
-  min-height: 42px;
+  min-height: 63px;
+  width: 50%;
+}
+
+.field-file .file-button {
+  margin-top: 0;
 }
 
 .file-hint {
@@ -558,6 +666,100 @@ html[data-theme="dark"] .drop-card {
   font-size: 1.6rem;
   font-weight: 700;
   box-shadow: 0 12px 24px rgba(216, 75, 52, 0.3);
+}
+
+.flatpickr-calendar {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  border-radius: 18px;
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-weekdays {
+  background: transparent;
+}
+
+.flatpickr-day {
+  border-radius: 12px;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+html[data-theme="dark"] .flatpickr-calendar {
+  background: rgba(20, 20, 24, 0.98);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .flatpickr-months .flatpickr-month,
+html[data-theme="dark"] .flatpickr-weekdays,
+html[data-theme="dark"] .flatpickr-weekday,
+html[data-theme="dark"] .flatpickr-day {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .flatpickr-day.prevMonthDay,
+html[data-theme="dark"] .flatpickr-day.nextMonthDay {
+  color: rgba(245, 244, 242, 0.35);
+}
+
+html[data-theme="dark"] .flatpickr-day.flatpickr-disabled,
+html[data-theme="dark"] .flatpickr-day.flatpickr-disabled:hover {
+  color: rgba(120, 120, 120, 0.7);
+}
+
+.flatpickr-monthDropdown-months,
+.flatpickr-current-month .year-dropdown {
+  appearance: none;
+  border: 1px solid rgba(27, 27, 31, 0.14);
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  padding: 2px 28px 2px 8px;
+  border-radius: 8px;
+  height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 8px) 50%;
+  background-size: 12px 12px;
+}
+
+html[data-theme="dark"] .flatpickr-current-month .year-dropdown {
+  background: #000;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 8px) 50%;
+  background-size: 12px 12px;
+}
+
+.flatpickr-monthDropdown-months option,
+.flatpickr-current-month .year-dropdown option {
+  color: #000;
+}
+
+html[data-theme="dark"] .flatpickr-current-month .year-dropdown option {
+  background: #fff;
+  color: #000;
+}
+
+.flatpickr-current-month .numInputWrapper {
+  display: none;
 }
 
 @keyframes float-in {

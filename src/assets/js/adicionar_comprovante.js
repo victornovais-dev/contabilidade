@@ -7,12 +7,13 @@ const fileStatus = document.querySelector(".file-status");
 const dropOverlay = document.querySelector(".drop-overlay");
 const moneyInput = document.querySelector(".money-input");
 const dateInput = document.querySelector(".date-input");
+const typeSelect = document.querySelector("select[name=\"entry_type\"]");
 const form = document.querySelector(".form");
 const confirmOverlay = document.querySelector(".confirm-overlay");
 const confirmClose = document.querySelector(".confirm-close");
 
 const parseDate = (value) => {
-  const digits = value.replace(/\D/g, "");
+  const digits = (value || "").replace(/\D/g, "");
   if (digits.length !== 8) return null;
   const day = Number(digits.slice(0, 2));
   const month = Number(digits.slice(2, 4));
@@ -165,7 +166,7 @@ if (moneyInput) {
 
 if (dateInput) {
   const formatDate = (value) => {
-    const digits = value.replace(/\D/g, "").slice(0, 8);
+    const digits = (value || "").replace(/\D/g, "").slice(0, 8);
     const parts = [];
     if (digits.length >= 1) parts.push(digits.slice(0, 2));
     if (digits.length >= 3) parts.push(digits.slice(2, 4));
@@ -173,13 +174,71 @@ if (dateInput) {
     return parts.join("/");
   };
 
-  const updateDate = () => {
+  if (window.flatpickr) {
+    const ensureYearDropdown = (instance) => {
+      const container = instance?.calendarContainer;
+      if (!container) return;
+      const currentMonth = container.querySelector(".flatpickr-current-month");
+      const numWrapper = container.querySelector(".numInputWrapper");
+      const yearInput = container.querySelector(".cur-year");
+      if (!currentMonth || !yearInput) return;
+
+      let select = container.querySelector("select.year-dropdown");
+      if (!select) {
+        select = document.createElement("select");
+        select.className = "year-dropdown";
+        currentMonth.insertBefore(select, numWrapper || yearInput);
+        select.addEventListener("change", (event) => {
+          const nextYear = Number(event.target.value);
+          if (!Number.isNaN(nextYear)) {
+            instance.changeYear(nextYear);
+          }
+        });
+      }
+
+      const minYear = 2000;
+      const maxYear = new Date().getFullYear();
+      if (select.options.length === 0) {
+        for (let y = maxYear; y >= minYear; y -= 1) {
+          const option = document.createElement("option");
+          option.value = String(y);
+          option.textContent = String(y);
+          select.appendChild(option);
+        }
+      }
+      select.value = String(instance.currentYear);
+
+      if (numWrapper) numWrapper.style.display = "none";
+      yearInput.style.display = "none";
+    };
+
+    window.flatpickr(dateInput, {
+      dateFormat: "d/m/Y",
+      allowInput: true,
+      maxDate: "today",
+      yearSelectorType: "dropdown",
+      onReady: (_, __, instance) => {
+        ensureYearDropdown(instance);
+        dateInput.setCustomValidity("");
+      },
+      onYearChange: (_, __, instance) => {
+        ensureYearDropdown(instance);
+      },
+      onOpen: (_, __, instance) => {
+        ensureYearDropdown(instance);
+      },
+      onChange: () => {
+        dateInput.setCustomValidity("");
+      },
+    });
+  }
+  dateInput.addEventListener("input", () => {
     dateInput.value = formatDate(dateInput.value);
     dateInput.setCustomValidity("");
-  };
-
-  dateInput.addEventListener("input", updateDate);
-  dateInput.addEventListener("blur", updateDate);
+  });
+  dateInput.addEventListener("blur", () => {
+    dateInput.value = formatDate(dateInput.value);
+  });
 }
 
 if (form) {
@@ -220,10 +279,19 @@ if (form) {
       }
     }
 
+    if (typeSelect) {
+      typeSelect.setCustomValidity("");
+      if (!typeSelect.value) {
+        typeSelect.setCustomValidity("Selecione o tipo de comprovante.");
+        hasError = true;
+      }
+    }
+
     if (hasError) {
       if (moneyInput) moneyInput.reportValidity();
       if (dateInput) dateInput.reportValidity();
       if (fileInput) fileInput.reportValidity();
+      if (typeSelect) typeSelect.reportValidity();
       return;
     }
     if (confirmOverlay) {
@@ -253,6 +321,10 @@ if (confirmOverlay && confirmClose) {
     if (dateInput) {
       dateInput.setCustomValidity("");
       dateInput.value = "";
+    }
+    if (typeSelect) {
+      typeSelect.setCustomValidity("");
+      typeSelect.value = "";
     }
   });
 }
